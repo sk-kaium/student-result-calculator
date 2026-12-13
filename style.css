@@ -1,0 +1,467 @@
+/* =========================================
+   Student Result Calculator - Stylesheet
+   Cream & Pastel Dashboard Theme
+   ========================================= */
+
+:root {
+  --bg-cream: #FEFAF4;
+  --card-white: #FFFDFC;
+  --text-primary: #34312D;
+  --text-muted: #706A63;
+  --border-soft: #EAE2D6;
+
+  /* Pastel Card Colors */
+  --soft-green: #E7F4E9;
+  --soft-green-border: #C4E3C9;
+  --soft-peach: #FEF0ED;
+  --soft-peach-border: #F8CFC6;
+  --soft-lavender: #ECEAFA;
+  --soft-lavender-border: #D2CEF2;
+  --soft-sky: #E6F2FE;
+  --soft-sky-border: #C4DFF9;
+
+  /* Accents & Status */
+  --accent-primary: #4A6FA5;
+  --accent-primary-hover: #3B5B8A;
+  --error-text: #B9382C;
+  --error-bg: #FDECEB;
+  --error-border: #F5C2BE;
+  --success-text: #226B3A;
+  --success-bg: #E7F4E9;
+  --success-border: #BCE0C2;
+
+  --shadow-card: 0 12px 32px rgba(52, 49, 45, 0.06);
+  --shadow-hover: 0 8px 20px rgba(52, 49, 45, 0.08);
+  --radius-lg: 20px;
+  --radius-md: 14px;
+  --radius-sm: 10px;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+  background-color: var(--bg-cream);
+  color: var(--text-primary);
+  line-height: 1.5;
+  min-height: 100vh;
+  padding: 32px 16px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.page-wrapper {
+  width: 100%;
+  max-width: 780px;
+}
+
+/* Main Calculator Card */
+.calculator-card {
+  background-color: var(--card-white);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+  padding: 36px;
+}
+
+/* Header */
+.card-header {
+  text-align: center;
+  margin-bottom: 26px;
+}
+
+.header-badge {
+  display: inline-block;
+  background-color: var(--soft-lavender);
+  color: var(--text-primary);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 5px 14px;
+  border-radius: 999px;
+  margin-bottom: 12px;
+}
+
+.card-header h1 {
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 8px;
+}
+
+.subtitle {
+  color: var(--text-muted);
+  font-size: 0.96rem;
+}
+
+/* Feedback Banner */
+.feedback-banner {
+  padding: 13px 16px;
+  border-radius: var(--radius-sm);
+  font-size: 0.94rem;
+  font-weight: 500;
+  margin-bottom: 22px;
+  border: 1px solid transparent;
+  transition: opacity 0.25s ease;
+}
+
+.feedback-banner.hidden {
+  display: none;
+}
+
+.feedback-banner.error {
+  background-color: var(--error-bg);
+  color: var(--error-text);
+  border-color: var(--error-border);
+}
+
+.feedback-banner.success {
+  background-color: var(--success-bg);
+  color: var(--success-text);
+  border-color: var(--success-border);
+}
+
+/* Form & Inputs */
+.marks-form {
+  margin-bottom: 30px;
+}
+
+.inputs-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  margin-bottom: 24px;
+}
+
+.input-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.input-group-wide {
+  grid-column: span 2;
+}
+
+.input-group label {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.max-tag {
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--text-muted);
+  background-color: var(--bg-cream);
+  border: 1px solid var(--border-soft);
+  padding: 2px 8px;
+  border-radius: 999px;
+}
+
+.input-group input {
+  width: 100%;
+  padding: 12px 14px;
+  font-size: 1rem;
+  font-family: inherit;
+  color: var(--text-primary);
+  background-color: #FFFFFF;
+  border: 1.5px solid var(--border-soft);
+  border-radius: var(--radius-sm);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+.input-group input::placeholder {
+  color: #A79F96;
+}
+
+.input-group input:hover {
+  border-color: #CFC4B4;
+}
+
+.input-group input:focus {
+  outline: none;
+  border-color: var(--accent-primary);
+  box-shadow: 0 0 0 4px rgba(74, 111, 165, 0.14);
+}
+
+/* Invalid Input State */
+.input-group.has-error input {
+  border-color: var(--error-text);
+  background-color: #FFF9F9;
+}
+
+.input-group.has-error input:focus {
+  box-shadow: 0 0 0 4px rgba(185, 56, 44, 0.12);
+}
+
+.field-error {
+  min-height: 18px;
+  font-size: 0.82rem;
+  color: var(--error-text);
+  font-weight: 500;
+}
+
+/* Buttons */
+.button-group {
+  display: flex;
+  gap: 14px;
+}
+
+.btn {
+  flex: 1;
+  padding: 13px 20px;
+  font-size: 1rem;
+  font-weight: 600;
+  font-family: inherit;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  border: 1.5px solid transparent;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.btn:active {
+  transform: translateY(0);
+}
+
+.btn-primary {
+  background-color: var(--accent-primary);
+  color: #FFFFFF;
+  box-shadow: 0 4px 12px rgba(74, 111, 165, 0.22);
+}
+
+.btn-primary:hover {
+  background-color: var(--accent-primary-hover);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 18px rgba(74, 111, 165, 0.28);
+}
+
+.btn-secondary {
+  background-color: var(--bg-cream);
+  color: var(--text-primary);
+  border-color: var(--border-soft);
+}
+
+.btn-secondary:hover {
+  background-color: #F4ECE0;
+  border-color: #D7CBB9;
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-hover);
+}
+
+/* Results Dashboard */
+.results-section {
+  border-top: 1px solid var(--border-soft);
+  padding-top: 26px;
+  margin-bottom: 26px;
+}
+
+.results-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.results-header h2 {
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+
+.status-badge {
+  font-size: 0.8rem;
+  font-weight: 600;
+  padding: 4px 12px;
+  border-radius: 999px;
+}
+
+.status-idle {
+  background-color: var(--bg-cream);
+  color: var(--text-muted);
+  border: 1px solid var(--border-soft);
+}
+
+.status-pass {
+  background-color: var(--soft-green);
+  color: var(--success-text);
+  border: 1px solid var(--soft-green-border);
+}
+
+.status-fail {
+  background-color: var(--error-bg);
+  color: var(--error-text);
+  border: 1px solid var(--error-border);
+}
+
+.results-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.result-card {
+  padding: 18px 14px;
+  border-radius: var(--radius-md);
+  border: 1px solid transparent;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  transition: transform 0.22s ease, box-shadow 0.22s ease;
+}
+
+.result-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-hover);
+}
+
+.card-sky {
+  background-color: var(--soft-sky);
+  border-color: var(--soft-sky-border);
+}
+
+.card-lavender {
+  background-color: var(--soft-lavender);
+  border-color: var(--soft-lavender-border);
+}
+
+.card-green {
+  background-color: var(--soft-green);
+  border-color: var(--soft-green-border);
+}
+
+.card-peach {
+  background-color: var(--soft-peach);
+  border-color: var(--soft-peach-border);
+}
+
+/* Highlighted Final Grade Card */
+.grade-highlight {
+  border-width: 2px;
+  box-shadow: 0 6px 16px rgba(248, 207, 198, 0.45);
+}
+
+.grade-highlight.grade-pass {
+  background-color: var(--soft-green);
+  border-color: #8FC99A;
+  box-shadow: 0 6px 16px rgba(143, 201, 154, 0.35);
+}
+
+.grade-highlight.grade-fail {
+  background-color: var(--soft-peach);
+  border-color: #E79B8E;
+  box-shadow: 0 6px 16px rgba(231, 155, 142, 0.4);
+}
+
+.result-label {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin-bottom: 8px;
+}
+
+.result-value {
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 4px;
+}
+
+.grade-value {
+  font-size: 2rem;
+}
+
+.result-subtext {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+/* Grading Scale Reference Footer */
+.grading-scale {
+  background-color: var(--bg-cream);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-md);
+  padding: 16px 18px;
+}
+
+.grading-scale h3 {
+  font-size: 0.9rem;
+  font-weight: 700;
+  margin-bottom: 10px;
+  color: var(--text-primary);
+}
+
+.scale-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.scale-pill {
+  font-size: 0.8rem;
+  background-color: var(--card-white);
+  border: 1px solid var(--border-soft);
+  padding: 4px 10px;
+  border-radius: 999px;
+  color: var(--text-primary);
+}
+
+.scale-fail {
+  background-color: var(--soft-peach);
+  border-color: var(--soft-peach-border);
+}
+
+.scale-rule {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+
+/* Responsive Breakpoints */
+@media (max-width: 720px) {
+  .calculator-card {
+    padding: 26px 20px;
+  }
+
+  .results-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 520px) {
+  body {
+    padding: 18px 12px;
+  }
+
+  .card-header h1 {
+    font-size: 1.6rem;
+  }
+
+  .inputs-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .input-group-wide {
+    grid-column: span 1;
+  }
+
+  .button-group {
+    flex-direction: column;
+  }
+
+  .results-grid {
+    grid-template-columns: 1fr;
+  }
+}

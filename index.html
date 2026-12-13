@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Result Calculator</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="page-wrapper">
+    <section class="calculator-card" aria-labelledby="page-title">
+      <!-- Header Section -->
+      <header class="card-header">
+        <span class="header-badge">Academic Dashboard</span>
+        <h1 id="page-title">Student Result Calculator</h1>
+        <p class="subtitle">
+          Enter marks for all five subjects (0&ndash;100 per subject, Total 500) to calculate your result.
+        </p>
+      </header>
+
+      <!-- Feedback Banner (Error or Success Messages) -->
+      <div
+        id="feedbackMessage"
+        class="feedback-banner hidden"
+        role="alert"
+        aria-live="polite"
+      ></div>
+
+      <!-- Marks Input Form -->
+      <form id="resultForm" class="marks-form" novalidate>
+        <div class="inputs-grid">
+          <div class="input-group" data-subject-group="bangla">
+            <label for="bangla">
+              Bangla
+              <span class="max-tag">Max: 100</span>
+            </label>
+            <input
+              type="number"
+              id="bangla"
+              name="bangla"
+              placeholder="Enter marks (0 - 100)"
+              min="0"
+              max="100"
+              step="any"
+              required
+            >
+            <span class="field-error" id="bangla-error"></span>
+          </div>
+
+          <div class="input-group" data-subject-group="english">
+            <label for="english">
+              English
+              <span class="max-tag">Max: 100</span>
+            </label>
+            <input
+              type="number"
+              id="english"
+              name="english"
+              placeholder="Enter marks (0 - 100)"
+              min="0"
+              max="100"
+              step="any"
+              required
+            >
+            <span class="field-error" id="english-error"></span>
+          </div>
+
+          <div class="input-group" data-subject-group="mathematics">
+            <label for="mathematics">
+              Mathematics
+              <span class="max-tag">Max: 100</span>
+            </label>
+            <input
+              type="number"
+              id="mathematics"
+              name="mathematics"
+              placeholder="Enter marks (0 - 100)"
+              min="0"
+              max="100"
+              step="any"
+              required
+            >
+            <span class="field-error" id="mathematics-error"></span>
+          </div>
+
+          <div class="input-group" data-subject-group="science">
+            <label for="science">
+              Science
+              <span class="max-tag">Max: 100</span>
+            </label>
+            <input
+              type="number"
+              id="science"
+              name="science"
+              placeholder="Enter marks (0 - 100)"
+              min="0"
+              max="100"
+              step="any"
+              required
+            >
+            <span class="field-error" id="science-error"></span>
+          </div>
+
+          <div class="input-group input-group-wide" data-subject-group="ict">
+            <label for="ict">
+              ICT
+              <span class="max-tag">Max: 100</span>
+            </label>
+            <input
+              type="number"
+              id="ict"
+              name="ict"
+              placeholder="Enter marks (0 - 100)"
+              min="0"
+              max="100"
+              step="any"
+              required
+            >
+            <span class="field-error" id="ict-error"></span>
+          </div>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="button-group">
+          <button type="submit" id="calculateBtn" class="btn btn-primary">
+            Calculate Result
+          </button>
+          <button type="button" id="clearBtn" class="btn btn-secondary">
+            Clear All
+          </button>
+        </div>
+      </form>
+
+      <!-- Results Dashboard Section -->
+      <section class="results-section" aria-label="Calculated Result Summary">
+        <div class="results-header">
+          <h2>Result Summary</h2>
+          <span id="resultStatusBadge" class="status-badge status-idle">
+            Awaiting Marks
+          </span>
+        </div>
+
+        <div class="results-grid">
+          <article class="result-card card-sky">
+            <span class="result-label">Total Marks</span>
+            <p class="result-value" id="totalMarks">--</p>
+            <span class="result-subtext">Out of 500</span>
+          </article>
+
+          <article class="result-card card-lavender">
+            <span class="result-label">Average Marks</span>
+            <p class="result-value" id="averageMarks">--</p>
+            <span class="result-subtext">Per Subject (5 Subjects)</span>
+          </article>
+
+          <article class="result-card card-green">
+            <span class="result-label">Percentage</span>
+            <p class="result-value" id="percentage">--</p>
+            <span class="result-subtext">Overall Score</span>
+          </article>
+
+          <article class="result-card card-peach grade-highlight" id="gradeCard">
+            <span class="result-label">Final Grade</span>
+            <p class="result-value grade-value" id="finalGrade">--</p>
+            <span class="result-subtext" id="gradeNote">Pass mark: 33 per subject</span>
+          </article>
+        </div>
+      </section>
+
+      <!-- Grading Scale Reference -->
+      <footer class="grading-scale">
+        <h3>Grading Scale Reference</h3>
+        <div class="scale-pills">
+          <span class="scale-pill">80&ndash;100: <strong>A+</strong></span>
+          <span class="scale-pill">70&ndash;79: <strong>A</strong></span>
+          <span class="scale-pill">60&ndash;69: <strong>A-</strong></span>
+          <span class="scale-pill">50&ndash;59: <strong>B</strong></span>
+          <span class="scale-pill">40&ndash;49: <strong>C</strong></span>
+          <span class="scale-pill">33&ndash;39: <strong>D</strong></span>
+          <span class="scale-pill scale-fail">0&ndash;32: <strong>F (Fail)</strong></span>
+        </div>
+        <p class="scale-rule">
+          Note: Scoring below 33 in any single subject results in an overall Final Grade of <strong>F</strong>.
+        </p>
+      </footer>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
